@@ -55,43 +55,104 @@ Dit conceptuele model geeft een duidelijk overzicht van hoe de verschillende ond
             Uitleg: Quizzen zijn gericht op specifieke boeken of onderwerpen binnen de boekenwereld.
         Optioneel met User:
             Uitleg: Indien de quizresultaten worden opgeslagen, kan een User gekoppeld worden aan de Quiz om scores of voortgang bij te houden.
+# Bookly - Class Diagram
 
-```mermaid
-classDiagram
-    class User {
-        userId int
-        username string
-        email string
-        createdAt datetime
-    }
-    class Review {
-        reviewId int
-        rating int
-        comment string
-        createdAt datetime
-    }
-    class Book {
-        bookId int
-        title string
-        author string
-        isbn string
-        genre string
-    }
-    class Favorite {
-        favoriteId int
-        addedAt datetime
-    }
-    class Quiz {
-        quizId int
-        title string
-        description string
-    }
+```plantuml
+@startuml
+' Klassen met attributen en methoden (hier enkel de attributen)
+class User {
+  - id: Long
+  - username: String
+  - email: String
+  - password: String
+  --
+  + reviews: List<Review>
+  + favorites: List<Favorite>
+}
 
-    User "1..*" -- "1..*" Review : writes
-    Book "1..*" -- "1..*" Review : receives
+class Book {
+  - id: Long
+  - title: String
+  - author: String
+  - genre: String
+  - description: String
+  - coverImage: String
+  - publicationYear: int
+  - format: String
+  --
+  + reviews: List<Review>
+  + favorites: List<Favorite>
+  + quizzes: List<Quiz>
+  + bookTags: List<BookTag>
+}
 
-    User "1..*" -- "1..*" Favorite : adds to
-    Book "1..*" -- "1..*" Favorite : is favorited
+class Review {
+  - id: Long
+  - score: int
+  - text: String
+  - date: LocalDate
+  --
+  + user: User
+  + book: Book
+}
 
-    Book "1..*" -- "1..*" Quiz : has
+class Favorite {
+  - id: Long
+  --
+  + user: User
+  + book: Book
+}
 
+class Publisher {
+  - id: Long
+  - name: String
+  - address: String
+  --
+  + books: List<Book>
+}
+
+class Quiz {
+  - id: Long
+  - title: String
+  --
+  + book: Book
+  + questions: List<QuizQuestion>
+}
+
+class QuizQuestion {
+  - id: Long
+  - question: String
+  - correctAnswer: String
+  - options: String
+  --
+  + quiz: Quiz
+}
+
+class Tag {
+  - id: Long
+  - name: String
+  --
+  + bookTags: List<BookTag>
+}
+
+class BookTag {
+  - id: Long
+  - addedDate: LocalDate
+  --
+  + book: Book
+  + tag: Tag
+}
+
+' Relaties
+User "1" -- "0..*" Review : schrijft >
+Book "1" -- "0..*" Review : wordt beoordeeld door >
+User "1" -- "0..*" Favorite : markeert >
+Book "1" -- "0..*" Favorite : wordt gemarkeerd in >
+Publisher "1" -- "0..*" Book : publiceert >
+Book "1" -- "0..*" Quiz : heeft >
+Quiz "1" -- "0..*" QuizQuestion : bevat >
+Book "1" -- "0..*" BookTag : is gecategoriseerd via >
+Tag "1" -- "0..*" BookTag : wordt toegewezen aan >
+BookTag --> Book : koppelt >
+BookTag --> Tag : koppelt >
+@enduml
