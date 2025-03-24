@@ -55,6 +55,9 @@ Dit conceptuele model geeft een duidelijk overzicht van hoe de verschillende ond
             Uitleg: Quizzen zijn gericht op specifieke boeken of onderwerpen binnen de boekenwereld.
         Optioneel met User:
             Uitleg: Indien de quizresultaten worden opgeslagen, kan een User gekoppeld worden aan de Quiz om scores of voortgang bij te houden.
+
+![afbeelding](https://github.com/user-attachments/assets/328b0442-49e3-4311-bd6a-6393927dcb65)
+
 ```mermaid
 classDiagram
     class User { 
