@@ -88,3 +88,6 @@ classDiagram
     Tag "1" --> "0..*" BookTag : wordt toegewezen aan
     BookTag --> Book : koppelt
     BookTag --> Tag : koppelt
+
+
+
