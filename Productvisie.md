@@ -12,12 +12,17 @@ Klanten (bijvoorbeeld boekhandels of bibliotheken) kunnen de webapp inzetten als
 Ik kan ervaring opdoen en leren over het opzetten van een gebruiksvriendelijke en schaalbare webapp met een duidelijke meerwaarde voor de boekenliefhebber.
 
 ## User story mapping
-![userstory](https://github.com/user-attachments/assets/1d5cf2d8-29b8-47e0-97f0-9fa67201b961)
+
 
 ## Personas
+
+
 Persona 1: Kim de Casual Lezer
 
 Algemene achtergrond
+
+![kim](https://github.com/user-attachments/assets/18765add-2e1b-415d-a31f-69816e83bdfc)
+
 
     Leeftijd: 28 jaar
     Beroep: Marketingmedewerker bij een middelgroot bedrijf
@@ -55,6 +60,8 @@ Technologische voorkeuren
     Mobiele responsiviteit is cruciaal voor haar.
     Houdt van ‘swipe’-gestuurde interacties en korte notificaties van nieuwe titels.
     Maakt gebruik van push-notificaties wanneer er nieuwe, populaire boeken beschikbaar komen.
+
+![sam](https://github.com/user-attachments/assets/62879290-e40e-4df4-9a67-6eec71d5c3ee)
 
 Persona 2: Sam de Boekenwurm
 
@@ -97,6 +104,8 @@ Technologische voorkeuren
     Gebruik van een desktop voor gedetailleerd onderzoek en een tablet voor het lezen onderweg.
     Waardeert integraties met blogs, podcasts en andere contentformats.
     Houdt van opties zoals ‘bookmarken’, uitgebreide filters en sorteerfuncties.
+
+![alex](https://github.com/user-attachments/assets/dd9e5b0a-de12-415f-af83-8b3dfc9bbee2)
 
 Persona 3: Alex de Beheerder
 
