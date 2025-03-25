@@ -12,7 +12,7 @@ Klanten (bijvoorbeeld boekhandels of bibliotheken) kunnen de webapp inzetten als
 Ik kan ervaring opdoen en leren over het opzetten van een gebruiksvriendelijke en schaalbare webapp met een duidelijke meerwaarde voor de boekenliefhebber.
 
 ## User story mapping
-
+![userstory](https://github.com/user-attachments/assets/1d5cf2d8-29b8-47e0-97f0-9fa67201b961)
 
 ## Personas
 
