@@ -1,4 +1,6 @@
 # Wireframes
+![wireframegast](https://github.com/user-attachments/assets/88525283-6f38-4024-b2b5-8d8eca5e71ae)
+![wireframingelogd](https://github.com/user-attachments/assets/6cbe956d-3162-4674-ade0-e794dbdbc7c9)
 
 ![wireframe1](https://github.com/user-attachments/assets/ba56cdc9-67fb-4141-9d16-cede387cc2de)
 **Uitleg:**
