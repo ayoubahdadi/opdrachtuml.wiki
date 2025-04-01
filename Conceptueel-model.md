@@ -62,26 +62,83 @@ Dit conceptuele model geeft een duidelijk overzicht van hoe de verschillende ond
 ![usecasediagram](https://github.com/user-attachments/assets/d2eb9137-bf2e-4718-a872-0677d88278f5)
 
 ![afbeelding](https://github.com/user-attachments/assets/328b0442-49e3-4311-bd6a-6393927dcb65)
+![afbeelding](https://github.com/user-attachments/assets/365a21d0-f9b5-4bbb-9885-2a930963e894)
 
 ```mermaid
 classDiagram
     class User { 
+  - id: Long
+  - username: String
+  - email: String
+  - password: String
+  --
+  + reviews: List<Review>
+  + favorites: List<Favorite>
     }
     class Book { 
+ - id: Long
+  - title: String
+  - author: String
+  - genre: String
+  - description: String
+  - coverImage: String
+  - publicationYear: int
+  - format: String
+  --
+  + reviews: List<Review>
+  + favorites: List<Favorite>
+  + quizzes: List<Quiz>
+  + bookTags: List<BookTag>
     }
     class Review {    
+- id: Long
+  - score: int
+  - text: String
+  - date: LocalDate
+  --
+  + user: User
+  + book: Book
     }
     class Favorite {      
+  - id: Long
+  --
+  + user: User
+  + book: Book
     }
-    class Publisher {      
+    class Publisher {   
+  - id: Long
+  - name: String
+  - address: String
+  --
+  + books: List<Book>   
     }
     class Quiz {    
+  - id: Long
+  - title: String
+  --
+  + book: Book
+  + questions: List<QuizQuestion>
     }
     class QuizQuestion {  
+  - id: Long
+  - question: String
+  - correctAnswer: String
+  - options: String
+  --
+  + quiz: Quiz
     }
     class Tag {      
+  - id: Long
+  - name: String
+  --
+  + bookTags: List<BookTag>
     }
     class BookTag {
+  - id: Long
+  - addedDate: LocalDate
+  --
+  + book: Book
+  + tag: Tag
     }
 
     %% Relaties
